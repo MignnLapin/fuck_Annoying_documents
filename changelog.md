@@ -1,3 +1,12 @@
+# v1.3
+
+- 更名为 **Fuck Annoying Documents**（模块显示名与仓库名同步修改）
+- 清理规则改为只支持**绝对路径**，不再支持按名称模糊匹配
+- 文件夹浏览默认打开 `/storage/emulated/0/`
+- 配置文件迁移至 `/data/adb/fuck_annoying_documents/config.conf`，安装时自动从旧路径迁移
+- 旧版「按名称」规则安装时自动转换为根目录下的绝对路径
+- 后台服务不再全盘扫描，只检查配置中的路径，开销更低
+
 # v1.2
 
 - 新增 WebUI 界面：在 KernelSU 管理器中打开模块即可管理清理规则

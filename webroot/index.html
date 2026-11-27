@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Fuck .xlDownload</title>
+<title>Fuck Annoying Documents</title>
 <style>
   :root {
     --bg: #0b0d10;
@@ -17,7 +17,6 @@
     --accent: #3b82f6;
     --accent-2: #60a5fa;
     --green: #22c55e;
-    --red: #ef4444;
     --radius: 18px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,7 +40,6 @@
   }
   h1, h2, p { margin: 0; }
 
-  /* Hero */
   .hero {
     position: relative;
     overflow: hidden;
@@ -99,7 +97,6 @@
   .stat span { font-size: 11.5px; color: var(--muted); }
   .actions { display: flex; gap: 10px; margin-top: 14px; }
 
-  /* Buttons */
   .btn {
     appearance: none;
     border: 1px solid transparent;
@@ -126,9 +123,7 @@
     border-color: var(--line);
   }
   .btn.small { padding: 9px 13px; font-size: 13.5px; border-radius: 10px; }
-  .btn.danger-ghost { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .35); color: #fca5a5; }
 
-  /* Banner */
   .banner {
     display: flex;
     align-items: flex-start;
@@ -142,7 +137,6 @@
   }
   .banner[hidden] { display: none; }
 
-  /* Card */
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -159,7 +153,6 @@
   .card-head h2 { font-size: 15px; font-weight: 700; }
   .hint { font-size: 11.5px; color: var(--muted); text-align: right; }
 
-  /* Rules */
   .rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .rule {
     display: flex;
@@ -191,19 +184,10 @@
   }
   .switch input:checked + .slider { background: var(--accent); }
   .switch input:checked + .slider::before { transform: translateX(17px); background: #fff; }
-  .rule-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-  .chip {
-    align-self: flex-start;
-    font-size: 10.5px;
-    letter-spacing: .3px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-  }
-  .chip.name { color: #93c5fd; background: rgba(59, 130, 246, .14); border-color: rgba(59, 130, 246, .3); }
-  .chip.path { color: #86efac; background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .28); }
+  .rule-meta { min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; }
+  .ico { flex: none; width: 17px; height: 17px; color: #fbbf24; }
   .val {
-    font-size: 14px;
+    font-size: 13.5px;
     word-break: break-all;
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     line-height: 1.35;
@@ -222,33 +206,11 @@
   .empty { font-size: 13px; color: var(--muted); padding: 14px 4px; text-align: center; }
   .empty[hidden] { display: none; }
 
-  /* Add form */
-  .seg {
-    display: flex;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    padding: 3px;
-    gap: 3px;
-    margin-bottom: 10px;
-  }
-  .seg button {
-    flex: 1;
-    appearance: none;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 8px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-  .seg button.on { background: var(--card-2); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
   .add-row { display: flex; gap: 8px; }
+  .add-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .add-actions .btn { flex: 1; }
   .add-row input {
-    flex: 1;
+    width: 100%;
     min-width: 0;
     background: var(--bg-soft);
     border: 1px solid var(--line);
@@ -263,7 +225,6 @@
   .add-row input::placeholder { color: #5f6b7d; }
   .tip { font-size: 12px; color: var(--muted); margin-top: 9px; }
 
-  /* Results */
   .results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; }
   .results li {
     display: flex;
@@ -277,6 +238,7 @@
     padding: 9px 10px;
     word-break: break-all;
   }
+  .results li.blank { justify-content: center; font-family: inherit; color: var(--muted); }
   .badge {
     flex: none;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
@@ -286,12 +248,10 @@
   }
   .badge.p { color: #fca5a5; background: rgba(239, 68, 68, .12); }
   .badge.d { color: #86efac; background: rgba(34, 197, 94, .12); }
-  .ok-line { font-size: 13px; color: var(--green); padding: 6px 2px; }
 
   footer { text-align: center; font-size: 11.5px; color: #5f6b7d; line-height: 1.7; padding: 2px 8px; }
   footer code { color: #7f8b9c; font-size: 11px; word-break: break-all; }
 
-  /* Bottom sheet */
   .sheet {
     position: fixed;
     inset: 0;
@@ -390,10 +350,10 @@
         </svg>
       </div>
       <div class="titles">
-        <h1>Fuck .xlDownload</h1>
-        <p>多文件夹清理 · KernelSU 模块</p>
+        <h1>Fuck Annoying Documents</h1>
+        <p>多文件夹清理 · 仅支持绝对路径</p>
       </div>
-      <span class="ver" id="ver">v1.2</span>
+      <span class="ver" id="ver">v1.3</span>
     </div>
     <div class="stats">
       <div class="stat"><b id="statTotal">0</b><span>条规则</span></div>
@@ -426,16 +386,14 @@
     <div class="card-head">
       <h2>添加文件夹</h2>
     </div>
-    <div class="seg" id="typeSeg">
-      <button type="button" data-type="name" class="on">按名称</button>
-      <button type="button" data-type="path">按路径</button>
-    </div>
     <div class="add-row">
-      <input id="inputValue" type="text" placeholder="例如 .xlDownload" autocomplete="off" spellcheck="false">
-      <button class="btn small ghost" id="btnBrowse" type="button" hidden>浏览</button>
+      <input id="inputValue" type="text" placeholder="/storage/emulated/0/.xlDownload" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="add-actions">
+      <button class="btn small ghost" id="btnBrowse" type="button">浏览文件夹</button>
       <button class="btn small primary" id="btnAdd" type="button">添加</button>
     </div>
-    <p class="tip" id="typeTip">按名称：在存储中查找所有同名文件夹（不区分大小写），迅雷重建后也会被清理。</p>
+    <p class="tip">仅按绝对路径精确匹配，删除的是该文件夹本身及其内容。默认打开 /storage/emulated/0/。</p>
   </section>
 
   <section class="card" id="resultCard" hidden>
@@ -447,7 +405,7 @@
   </section>
 
   <footer>
-    <p>配置文件：<code>/data/adb/fuck_xldownload/config.conf</code></p>
+    <p>配置文件：<code>/data/adb/fuck_annoying_documents/config.conf</code></p>
     <p>后台服务每 30 秒按已启用规则自动清理</p>
   </footer>
 </div>
@@ -473,10 +431,12 @@
 (function () {
   "use strict";
 
-  var CONFIG = "/data/adb/fuck_xldownload/config.conf";
-  var CONFIG_DIR = "/data/adb/fuck_xldownload";
+  var CONFIG = "/data/adb/fuck_annoying_documents/config.conf";
+  var CONFIG_DIR = "/data/adb/fuck_annoying_documents";
   var MODDIR = "/data/adb/modules/fuck_xldownload";
   var CLEAN_SH = MODDIR + "/clean.sh";
+  var DEFAULT_PATH = "/storage/emulated/0/.xlDownload";
+  var START_DIR = "/storage/emulated/0";
 
   var PROTECTED = [
     "/", "/sdcard", "/storage", "/storage/emulated", "/storage/emulated/0",
@@ -487,8 +447,7 @@
   var rules = [];
   var hasKsu = typeof ksu !== "undefined" && ksu && typeof ksu.exec === "function";
   var busy = false;
-  var addType = "name";
-  var browsePath = "/storage/emulated/0";
+  var browsePath = START_DIR;
 
   var $ = function (id) { return document.getElementById(id); };
   var ruleList = $("ruleList");
@@ -545,6 +504,7 @@
     return btoa(bin);
   }
 
+  // 兼容旧版 name 规则：统一转换为根目录下的绝对路径
   function parseConfig(text) {
     var out = [];
     var lines = String(text).split(/\r?\n/);
@@ -556,18 +516,25 @@
       var p2 = line.indexOf("|", p1 + 1);
       if (p2 < 0) continue;
       var enabled = line.slice(0, p1).trim() === "1";
-      var type = line.slice(p1 + 1, p2).trim() === "path" ? "path" : "name";
+      var type = line.slice(p1 + 1, p2).trim();
       var value = line.slice(p2 + 1).trim();
-      if (value) out.push({ enabled: enabled, type: type, value: value });
+      if (!value) continue;
+      if (type === "name") {
+        value = "/storage/emulated/0/" + value.replace(/^\/+/, "");
+      } else if (type !== "path") {
+        continue;
+      }
+      if (value.charAt(0) !== "/") continue;
+      out.push({ enabled: enabled, value: value });
     }
     return out;
   }
 
   function serialize() {
-    var lines = ["# Fuck .xlDownload 清理规则", "# 格式: 启用(1/0)|类型(name/path)|值"];
+    var lines = ["# Fuck Annoying Documents 清理规则", "# 格式: 启用(1/0)|path|/绝对/路径"];
     for (var i = 0; i < rules.length; i++) {
       var r = rules[i];
-      lines.push((r.enabled ? "1" : "0") + "|" + r.type + "|" + r.value);
+      lines.push((r.enabled ? "1" : "0") + "|path|" + r.value);
     }
     return lines.join("\n") + "\n";
   }
@@ -599,13 +566,10 @@
 
         var meta = document.createElement("div");
         meta.className = "rule-meta";
-        var chip = document.createElement("span");
-        chip.className = "chip " + r.type;
-        chip.textContent = r.type === "path" ? "路径" : "名称";
+        meta.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
         var val = document.createElement("span");
         val.className = "val";
         val.textContent = r.value;
-        meta.appendChild(chip);
         meta.appendChild(val);
 
         var del = document.createElement("button");
@@ -656,33 +620,33 @@
     return PROTECTED.indexOf(p) >= 0;
   }
 
-  function validate(value, type) {
-    var v = value.trim();
-    if (!v) return "内容不能为空";
-    if (/[|\n\r]/.test(v)) return "不能包含 | 或换行";
-    if (type === "name") {
-      if (v.indexOf("/") >= 0) return "名称规则不能包含 /";
-      if (v === "." || v === ".." || v === "*" || v === "?") return "名称无效";
-      if (v.length > 64) return "名称过长";
-    } else {
-      if (v.charAt(0) !== "/") return "路径必须以 / 开头";
-      if (isProtectedPath(v)) return "不能选择根目录等受保护路径";
-    }
+  function normalizePath(p) {
+    var v = String(p).trim();
+    if (v.length > 1) v = v.replace(/\/+$/, "");
+    return v;
+  }
+
+  function validate(value) {
+    var v = normalizePath(value);
+    if (!v) return "路径不能为空";
+    if (v.charAt(0) !== "/") return "请输入绝对路径（以 / 开头）";
+    if (/[|\n\r]/.test(v)) return "路径不能包含 | 或换行";
+    if (isProtectedPath(v)) return "不能选择根目录等受保护路径";
+    if (v.length > 256) return "路径过长";
     return "";
   }
 
-  function addRule(value, type) {
-    var err = validate(value, type);
+  function addRule(value) {
+    var v = normalizePath(value);
+    var err = validate(v);
     if (err) { toast(err); return false; }
-    var v = value.trim();
-    if (type === "path" && v.length > 1) v = v.replace(/\/+$/, "");
     for (var i = 0; i < rules.length; i++) {
-      if (rules[i].type === type && rules[i].value === v) {
-        toast("该规则已存在");
+      if (rules[i].value === v) {
+        toast("该路径已存在");
         return false;
       }
     }
-    rules.push({ enabled: true, type: type, value: v });
+    rules.push({ enabled: true, value: v });
     render();
     persist(true);
     return true;
@@ -717,7 +681,6 @@
     if (list.length === 0) {
       var ok = document.createElement("li");
       ok.className = "blank";
-      ok.style.justifyContent = "center";
       ok.textContent = mode === "scan" ? "没有找到匹配的文件夹" : "没有需要清理的文件夹";
       resultList.appendChild(ok);
     } else {
@@ -764,7 +727,7 @@
   /* ---------- 文件夹浏览 ---------- */
 
   function openBrowser(start) {
-    browsePath = start || "/storage/emulated/0";
+    browsePath = start || START_DIR;
     $("browser").hidden = false;
     loadDirs();
   }
@@ -826,7 +789,7 @@
   async function init() {
     if (!hasKsu) {
       banner.hidden = false;
-      rules = [{ enabled: true, type: "name", value: ".xlDownload" }];
+      rules = [{ enabled: true, value: DEFAULT_PATH }];
       render();
       return;
     }
@@ -842,29 +805,14 @@
     if (res.errno === 0 && res.stdout.trim()) {
       rules = parseConfig(res.stdout);
     } else {
-      rules = [{ enabled: true, type: "name", value: ".xlDownload" }];
-      persist(true);
+      rules = [{ enabled: true, value: DEFAULT_PATH }];
     }
     render();
+    persist(true);
   }
 
-  $("typeSeg").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-type]");
-    if (!btn) return;
-    addType = btn.getAttribute("data-type");
-    var children = $("typeSeg").children;
-    for (var i = 0; i < children.length; i++) {
-      children[i].classList.toggle("on", children[i] === btn);
-    }
-    $("btnBrowse").hidden = addType !== "path";
-    inputValue.placeholder = addType === "path" ? "/storage/emulated/0/Download" : "例如 .xlDownload";
-    $("typeTip").textContent = addType === "path"
-      ? "按路径：只删除所选文件夹本身（含其内容），请谨慎选择。"
-      : "按名称：在存储中查找所有同名文件夹（不区分大小写），迅雷重建后也会被清理。";
-  });
-
   $("btnAdd").addEventListener("click", function () {
-    if (addRule(inputValue.value, addType)) {
+    if (addRule(inputValue.value)) {
       inputValue.value = "";
       toast("已添加并保存");
     }
@@ -877,7 +825,7 @@
     }
   });
 
-  $("btnBrowse").addEventListener("click", function () { openBrowser(browsePath); });
+  $("btnBrowse").addEventListener("click", function () { openBrowser(START_DIR); });
   $("btnCloseBrowser").addEventListener("click", closeBrowser);
   $("browser").addEventListener("click", function (e) {
     if (e.target === $("browser")) closeBrowser();
@@ -887,7 +835,7 @@
     loadDirs();
   });
   $("btnPickHere").addEventListener("click", function () {
-    if (addRule(browsePath, "path")) {
+    if (addRule(browsePath)) {
       closeBrowser();
       toast("已添加并保存");
     }

@@ -1,7 +1,7 @@
 #!/system/bin/sh
 MODDIR=${0%/*}
 
-CONFIG="/data/adb/fuck_xldownload/config.conf"
+CONFIG="/data/adb/fuck_annoying_documents/config.conf"
 
 # 持续监控并按配置删除多个文件夹
 while true; do
