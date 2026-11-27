@@ -1,7 +1,7 @@
 id=fuck_xldownload
 name=Fuck .xlDownload
-version=1.1
-versionCode=2
+version=1.2
+versionCode=3
 author=Anonymous
-description=禁止迅雷 .xlDownload 文件夹生成,自动删除已存在的文件夹
-updateJson=
+description=禁止迅雷 .xlDownload 等文件夹生成，支持 WebUI 自定义多个清理文件夹
+updateJson=https://raw.githubusercontent.com/MignnLapin/fuck_.xldownload/master/update.json

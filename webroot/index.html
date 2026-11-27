@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Fuck .xlDownload</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-soft: #101318;
+    --card: #151a21;
+    --card-2: #1a2029;
+    --line: #232b36;
+    --text: #e8edf4;
+    --muted: #8b97a8;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+    --green: #22c55e;
+    --red: #ef4444;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #16233a 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h1, h2, p { margin: 0; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, #1b2740 0%, #131820 60%, #12161c 100%);
+    padding: 18px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -80px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(59, 130, 246, .35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-row { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #2b6fe0, #1d4ed8);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    flex: none;
+  }
+  .logo svg { width: 24px; height: 24px; }
+  .titles h1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+  .titles p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .ver {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--accent-2);
+    background: rgba(59, 130, 246, .12);
+    border: 1px solid rgba(59, 130, 246, .28);
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex: none;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .05);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .stat b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 11px 16px;
+    color: var(--text);
+    background: var(--card-2);
+    cursor: pointer;
+    transition: transform .08s ease, filter .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+  .btn.primary {
+    flex: 1;
+    background: linear-gradient(145deg, #3b82f6, #2563eb);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .28);
+  }
+  .btn.ghost {
+    flex: 1;
+    background: rgba(255, 255, 255, .05);
+    border-color: var(--line);
+  }
+  .btn.small { padding: 9px 13px; font-size: 13.5px; border-radius: 10px; }
+  .btn.danger-ghost { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .35); color: #fca5a5; }
+
+  /* Banner */
+  .banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    color: #fcd34d;
+    background: rgba(245, 158, 11, .1);
+    border: 1px solid rgba(245, 158, 11, .3);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .banner[hidden] { display: none; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-head h2 { font-size: 15px; font-weight: 700; }
+  .hint { font-size: 11.5px; color: var(--muted); text-align: right; }
+
+  /* Rules */
+  .rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 10px 11px;
+  }
+  .rule.off { opacity: .55; }
+  .switch { position: relative; width: 42px; height: 25px; flex: none; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .slider {
+    position: absolute; inset: 0;
+    background: #2a3340;
+    border-radius: 999px;
+    transition: background .18s ease;
+    pointer-events: none;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 19px; height: 19px;
+    left: 3px; top: 3px;
+    border-radius: 50%;
+    background: #cfd8e6;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider::before { transform: translateX(17px); background: #fff; }
+  .rule-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .chip {
+    align-self: flex-start;
+    font-size: 10.5px;
+    letter-spacing: .3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .chip.name { color: #93c5fd; background: rgba(59, 130, 246, .14); border-color: rgba(59, 130, 246, .3); }
+  .chip.path { color: #86efac; background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .28); }
+  .val {
+    font-size: 14px;
+    word-break: break-all;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    line-height: 1.35;
+  }
+  .del {
+    flex: none;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, .25);
+    background: rgba(239, 68, 68, .08);
+    color: #f87171;
+    cursor: pointer;
+  }
+  .del svg { width: 16px; height: 16px; }
+  .empty { font-size: 13px; color: var(--muted); padding: 14px 4px; text-align: center; }
+  .empty[hidden] { display: none; }
+
+  /* Add form */
+  .seg {
+    display: flex;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+  .seg button {
+    flex: 1;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .seg button.on { background: var(--card-2); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+  .add-row { display: flex; gap: 8px; }
+  .add-row input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    padding: 11px 12px;
+    outline: none;
+  }
+  .add-row input:focus { border-color: rgba(59, 130, 246, .65); box-shadow: 0 0 0 3px rgba(59, 130, 246, .12); }
+  .add-row input::placeholder { color: #5f6b7d; }
+  .tip { font-size: 12px; color: var(--muted); margin-top: 9px; }
+
+  /* Results */
+  .results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; }
+  .results li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 10px;
+    word-break: break-all;
+  }
+  .badge {
+    flex: none;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .badge.p { color: #fca5a5; background: rgba(239, 68, 68, .12); }
+  .badge.d { color: #86efac; background: rgba(34, 197, 94, .12); }
+  .ok-line { font-size: 13px; color: var(--green); padding: 6px 2px; }
+
+  footer { text-align: center; font-size: 11.5px; color: #5f6b7d; line-height: 1.7; padding: 2px 8px; }
+  footer code { color: #7f8b9c; font-size: 11px; word-break: break-all; }
+
+  /* Bottom sheet */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(2px);
+  }
+  .sheet[hidden] { display: none; }
+  .sheet-panel {
+    width: 100%;
+    max-width: 760px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    background: #12161c;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    animation: rise .2s ease;
+  }
+  @keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .sheet-head h3 { margin: 0; font-size: 15px; font-weight: 700; flex: 1; }
+  .sheet-head .x {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .crumbs {
+    font-size: 12px;
+    color: var(--accent-2);
+    font-family: ui-monospace, Menlo, monospace;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    word-break: break-all;
+  }
+  .sheet-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sheet-actions .btn { flex: 1; }
+  .dirs { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .dirs li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    cursor: pointer;
+    word-break: break-all;
+  }
+  .dirs li:active { background: var(--card-2); }
+  .dirs li svg { flex: none; width: 17px; height: 17px; color: #fbbf24; }
+  .dirs .blank { justify-content: center; color: var(--muted); cursor: default; font-size: 12.5px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: var(--text);
+    font-size: 13px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 60;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-row">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/>
+        </svg>
+      </div>
+      <div class="titles">
+        <h1>Fuck .xlDownload</h1>
+        <p>多文件夹清理 · KernelSU 模块</p>
+      </div>
+      <span class="ver" id="ver">v1.2</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>条规则</span></div>
+      <div class="stat"><b id="statOn">0</b><span>已启用</span></div>
+      <div class="stat"><b id="statFound">–</b><span>上次结果</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="btnScan" type="button">扫描预览</button>
+      <button class="btn primary" id="btnClean" type="button">立即清理</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px">
+      <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/>
+    </svg>
+    <span id="bannerText">未检测到 KernelSU 环境，当前仅为界面预览，操作不会生效。</span>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>清理规则</h2>
+      <span class="hint">修改后自动保存</span>
+    </div>
+    <ul class="rules" id="ruleList"></ul>
+    <div class="empty" id="emptyTip" hidden>还没有规则，先添加一个文件夹吧</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>添加文件夹</h2>
+    </div>
+    <div class="seg" id="typeSeg">
+      <button type="button" data-type="name" class="on">按名称</button>
+      <button type="button" data-type="path">按路径</button>
+    </div>
+    <div class="add-row">
+      <input id="inputValue" type="text" placeholder="例如 .xlDownload" autocomplete="off" spellcheck="false">
+      <button class="btn small ghost" id="btnBrowse" type="button" hidden>浏览</button>
+      <button class="btn small primary" id="btnAdd" type="button">添加</button>
+    </div>
+    <p class="tip" id="typeTip">按名称：在存储中查找所有同名文件夹（不区分大小写），迅雷重建后也会被清理。</p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <div class="card-head">
+      <h2 id="resultTitle">扫描结果</h2>
+      <span class="hint" id="resultSummary"></span>
+    </div>
+    <ul class="results" id="resultList"></ul>
+  </section>
+
+  <footer>
+    <p>配置文件：<code>/data/adb/fuck_xldownload/config.conf</code></p>
+    <p>后台服务每 30 秒按已启用规则自动清理</p>
+  </footer>
+</div>
+
+<div class="sheet" id="browser" hidden>
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h3>选择文件夹</h3>
+      <button class="x" id="btnCloseBrowser" type="button">×</button>
+    </div>
+    <div class="crumbs" id="crumbs">/storage/emulated/0</div>
+    <div class="sheet-actions">
+      <button class="btn small ghost" id="btnUp" type="button">上级目录</button>
+      <button class="btn small primary" id="btnPickHere" type="button">选择此文件夹</button>
+    </div>
+    <ul class="dirs" id="dirList"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = "/data/adb/fuck_xldownload/config.conf";
+  var CONFIG_DIR = "/data/adb/fuck_xldownload";
+  var MODDIR = "/data/adb/modules/fuck_xldownload";
+  var CLEAN_SH = MODDIR + "/clean.sh";
+
+  var PROTECTED = [
+    "/", "/sdcard", "/storage", "/storage/emulated", "/storage/emulated/0",
+    "/data", "/data/adb", "/data/adb/modules", "/data/local", "/data/local/tmp",
+    "/system", "/system_root", "/vendor", "/product", "/odm", "/apex"
+  ];
+
+  var rules = [];
+  var hasKsu = typeof ksu !== "undefined" && ksu && typeof ksu.exec === "function";
+  var busy = false;
+  var addType = "name";
+  var browsePath = "/storage/emulated/0";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ruleList = $("ruleList");
+  var emptyTip = $("emptyTip");
+  var inputValue = $("inputValue");
+  var banner = $("banner");
+  var resultCard = $("resultCard");
+  var resultList = $("resultList");
+  var resultTitle = $("resultTitle");
+  var resultSummary = $("resultSummary");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+  }
+
+  function shq(s) {
+    return "'" + String(s).replace(/'/g, "'\\''") + "'";
+  }
+
+  function execCmd(cmd) {
+    return new Promise(function (resolve) {
+      if (!hasKsu) {
+        resolve({ errno: 127, stdout: "", stderr: "ksu unavailable" });
+        return;
+      }
+      var cb = "__ksu_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      var done = false;
+      window[cb] = function (errno, stdout, stderr) {
+        if (done) return;
+        done = true;
+        try { delete window[cb]; } catch (e) {}
+        resolve({ errno: Number(errno), stdout: stdout || "", stderr: stderr || "" });
+      };
+      try {
+        ksu.exec(cmd, "{}", cb);
+      } catch (e) {
+        try { delete window[cb]; } catch (e2) {}
+        resolve({ errno: -1, stdout: "", stderr: String(e) });
+      }
+    });
+  }
+
+  function b64Encode(text) {
+    var bytes = new TextEncoder().encode(text);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin);
+  }
+
+  function parseConfig(text) {
+    var out = [];
+    var lines = String(text).split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line || line.charAt(0) === "#") continue;
+      var p1 = line.indexOf("|");
+      if (p1 < 0) continue;
+      var p2 = line.indexOf("|", p1 + 1);
+      if (p2 < 0) continue;
+      var enabled = line.slice(0, p1).trim() === "1";
+      var type = line.slice(p1 + 1, p2).trim() === "path" ? "path" : "name";
+      var value = line.slice(p2 + 1).trim();
+      if (value) out.push({ enabled: enabled, type: type, value: value });
+    }
+    return out;
+  }
+
+  function serialize() {
+    var lines = ["# Fuck .xlDownload 清理规则", "# 格式: 启用(1/0)|类型(name/path)|值"];
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      lines.push((r.enabled ? "1" : "0") + "|" + r.type + "|" + r.value);
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function render() {
+    ruleList.innerHTML = "";
+    var on = 0;
+    for (var i = 0; i < rules.length; i++) {
+      (function (index) {
+        var r = rules[index];
+        if (r.enabled) on++;
+        var li = document.createElement("li");
+        li.className = "rule" + (r.enabled ? "" : " off");
+
+        var label = document.createElement("label");
+        label.className = "switch";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = r.enabled;
+        cb.addEventListener("change", function () {
+          rules[index].enabled = cb.checked;
+          render();
+          persist(true);
+        });
+        var slider = document.createElement("span");
+        slider.className = "slider";
+        label.appendChild(cb);
+        label.appendChild(slider);
+
+        var meta = document.createElement("div");
+        meta.className = "rule-meta";
+        var chip = document.createElement("span");
+        chip.className = "chip " + r.type;
+        chip.textContent = r.type === "path" ? "路径" : "名称";
+        var val = document.createElement("span");
+        val.className = "val";
+        val.textContent = r.value;
+        meta.appendChild(chip);
+        meta.appendChild(val);
+
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "del";
+        del.setAttribute("aria-label", "删除规则");
+        del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
+        del.addEventListener("click", function () {
+          rules.splice(index, 1);
+          render();
+          persist(true);
+          toast("已删除规则");
+        });
+
+        li.appendChild(label);
+        li.appendChild(meta);
+        li.appendChild(del);
+        ruleList.appendChild(li);
+      })(i);
+    }
+    emptyTip.hidden = rules.length > 0;
+    $("statTotal").textContent = String(rules.length);
+    $("statOn").textContent = String(on);
+  }
+
+  var saveQueue = Promise.resolve();
+  function persist(silent) {
+    if (!hasKsu) return Promise.resolve(false);
+    var snapshot = serialize();
+    saveQueue = saveQueue.then(function () {
+      var b64 = b64Encode(snapshot);
+      var cmd = "mkdir -p " + shq(CONFIG_DIR) +
+        " && printf '%s' " + shq(b64) + " | base64 -d > " + shq(CONFIG + ".tmp") +
+        " && mv -f " + shq(CONFIG + ".tmp") + " " + shq(CONFIG);
+      return execCmd(cmd).then(function (res) {
+        if (res.errno !== 0) {
+          if (!silent) toast("保存失败");
+          return false;
+        }
+        if (!silent) toast("已保存");
+        return true;
+      });
+    });
+    return saveQueue;
+  }
+
+  function isProtectedPath(p) {
+    return PROTECTED.indexOf(p) >= 0;
+  }
+
+  function validate(value, type) {
+    var v = value.trim();
+    if (!v) return "内容不能为空";
+    if (/[|\n\r]/.test(v)) return "不能包含 | 或换行";
+    if (type === "name") {
+      if (v.indexOf("/") >= 0) return "名称规则不能包含 /";
+      if (v === "." || v === ".." || v === "*" || v === "?") return "名称无效";
+      if (v.length > 64) return "名称过长";
+    } else {
+      if (v.charAt(0) !== "/") return "路径必须以 / 开头";
+      if (isProtectedPath(v)) return "不能选择根目录等受保护路径";
+    }
+    return "";
+  }
+
+  function addRule(value, type) {
+    var err = validate(value, type);
+    if (err) { toast(err); return false; }
+    var v = value.trim();
+    if (type === "path" && v.length > 1) v = v.replace(/\/+$/, "");
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].type === type && rules[i].value === v) {
+        toast("该规则已存在");
+        return false;
+      }
+    }
+    rules.push({ enabled: true, type: type, value: v });
+    render();
+    persist(true);
+    return true;
+  }
+
+  function parseResult(res) {
+    var found = [];
+    var deleted = [];
+    var count = 0;
+    var lines = String(res.stdout).split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line) continue;
+      var tab = line.indexOf("\t");
+      if (tab < 0) continue;
+      var tag = line.slice(0, tab);
+      var val = line.slice(tab + 1);
+      if (tag === "P") found.push(val);
+      else if (tag === "D") deleted.push(val);
+      else if (tag === "C") count = parseInt(val, 10) || 0;
+    }
+    return { found: found, deleted: deleted, count: count };
+  }
+
+  function renderResults(mode, data) {
+    resultCard.hidden = false;
+    resultList.innerHTML = "";
+    var list = mode === "scan" ? data.found : data.deleted;
+    resultTitle.textContent = mode === "scan" ? "扫描结果" : "已清理";
+    resultSummary.textContent = data.count + " 个文件夹";
+
+    if (list.length === 0) {
+      var ok = document.createElement("li");
+      ok.className = "blank";
+      ok.style.justifyContent = "center";
+      ok.textContent = mode === "scan" ? "没有找到匹配的文件夹" : "没有需要清理的文件夹";
+      resultList.appendChild(ok);
+    } else {
+      for (var i = 0; i < list.length; i++) {
+        var li = document.createElement("li");
+        var badge = document.createElement("span");
+        badge.className = "badge " + (mode === "scan" ? "p" : "d");
+        badge.textContent = mode === "scan" ? "存在" : "已删";
+        var span = document.createElement("span");
+        span.textContent = list[i];
+        li.appendChild(badge);
+        li.appendChild(span);
+        resultList.appendChild(li);
+      }
+    }
+    $("statFound").textContent = String(data.count);
+  }
+
+  function setBusy(state) {
+    busy = state;
+    $("btnScan").disabled = state;
+    $("btnClean").disabled = state;
+    $("btnScan").textContent = state ? "处理中…" : "扫描预览";
+  }
+
+  async function run(mode) {
+    if (busy) return;
+    if (!hasKsu) { toast("请在 KernelSU 管理器内打开"); return; }
+    setBusy(true);
+    try {
+      var res = await execCmd("FUCKXL_CONFIG=" + shq(CONFIG) + " /system/bin/sh " + shq(CLEAN_SH) + " " + mode + " 2>/dev/null");
+      if (res.errno !== 0 && !res.stdout) {
+        toast("执行失败：" + (res.stderr || res.errno));
+        return;
+      }
+      var data = parseResult(res);
+      renderResults(mode, data);
+      if (mode === "clean") toast("清理完成，共 " + data.count + " 个");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /* ---------- 文件夹浏览 ---------- */
+
+  function openBrowser(start) {
+    browsePath = start || "/storage/emulated/0";
+    $("browser").hidden = false;
+    loadDirs();
+  }
+
+  function closeBrowser() {
+    $("browser").hidden = true;
+  }
+
+  function parentOf(p) {
+    if (p === "/" || !p) return "/";
+    var i = p.lastIndexOf("/");
+    if (i <= 0) return "/";
+    return p.slice(0, i);
+  }
+
+  async function loadDirs() {
+    $("crumbs").textContent = browsePath;
+    var list = $("dirList");
+    list.innerHTML = "";
+    $("btnUp").disabled = browsePath === "/";
+
+    if (!hasKsu) {
+      var tip = document.createElement("li");
+      tip.className = "blank";
+      tip.textContent = "未检测到 KernelSU 环境，无法浏览";
+      list.appendChild(tip);
+      return;
+    }
+
+    var res = await execCmd("find " + shq(browsePath) + " -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort");
+    var dirs = String(res.stdout).split(/\r?\n/).filter(function (s) { return !!s; });
+
+    if (dirs.length === 0) {
+      var blank = document.createElement("li");
+      blank.className = "blank";
+      blank.textContent = "此文件夹下没有子文件夹";
+      list.appendChild(blank);
+      return;
+    }
+
+    for (var i = 0; i < dirs.length; i++) {
+      (function (dir) {
+        var li = document.createElement("li");
+        li.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+        var name = document.createElement("span");
+        name.textContent = dir.replace(/^.*\//, "");
+        li.appendChild(name);
+        li.addEventListener("click", function () {
+          browsePath = dir;
+          loadDirs();
+        });
+        list.appendChild(li);
+      })(dirs[i]);
+    }
+  }
+
+  /* ---------- 初始化 ---------- */
+
+  async function init() {
+    if (!hasKsu) {
+      banner.hidden = false;
+      rules = [{ enabled: true, type: "name", value: ".xlDownload" }];
+      render();
+      return;
+    }
+
+    if (typeof ksu.moduleInfo === "function") {
+      try {
+        var info = ksu.moduleInfo();
+        if (info && info.version) $("ver").textContent = "v" + info.version;
+      } catch (e) {}
+    }
+
+    var res = await execCmd("cat " + shq(CONFIG) + " 2>/dev/null");
+    if (res.errno === 0 && res.stdout.trim()) {
+      rules = parseConfig(res.stdout);
+    } else {
+      rules = [{ enabled: true, type: "name", value: ".xlDownload" }];
+      persist(true);
+    }
+    render();
+  }
+
+  $("typeSeg").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-type]");
+    if (!btn) return;
+    addType = btn.getAttribute("data-type");
+    var children = $("typeSeg").children;
+    for (var i = 0; i < children.length; i++) {
+      children[i].classList.toggle("on", children[i] === btn);
+    }
+    $("btnBrowse").hidden = addType !== "path";
+    inputValue.placeholder = addType === "path" ? "/storage/emulated/0/Download" : "例如 .xlDownload";
+    $("typeTip").textContent = addType === "path"
+      ? "按路径：只删除所选文件夹本身（含其内容），请谨慎选择。"
+      : "按名称：在存储中查找所有同名文件夹（不区分大小写），迅雷重建后也会被清理。";
+  });
+
+  $("btnAdd").addEventListener("click", function () {
+    if (addRule(inputValue.value, addType)) {
+      inputValue.value = "";
+      toast("已添加并保存");
+    }
+  });
+
+  inputValue.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("btnAdd").click();
+    }
+  });
+
+  $("btnBrowse").addEventListener("click", function () { openBrowser(browsePath); });
+  $("btnCloseBrowser").addEventListener("click", closeBrowser);
+  $("browser").addEventListener("click", function (e) {
+    if (e.target === $("browser")) closeBrowser();
+  });
+  $("btnUp").addEventListener("click", function () {
+    browsePath = parentOf(browsePath);
+    loadDirs();
+  });
+  $("btnPickHere").addEventListener("click", function () {
+    if (addRule(browsePath, "path")) {
+      closeBrowser();
+      toast("已添加并保存");
+    }
+  });
+  $("btnScan").addEventListener("click", function () { run("scan"); });
+  $("btnClean").addEventListener("click", function () { run("clean"); });
+
+  init();
+})();
+</script>
+</body>
+</html>
