@@ -20,14 +20,14 @@ fi
 
 # 首次安装写入默认规则
 if [ ! -f "$CONFIG" ]; then
-    printf '1|path|/storage/emulated/0/.xlDownload\n' > "$CONFIG"
-    ui_print "已创建默认规则: /storage/emulated/0/.xlDownload"
+    printf '1|path|/sdcard/.xlDownload\n' > "$CONFIG"
+    ui_print "已创建默认规则: /sdcard/.xlDownload"
 fi
 
 # 旧版「按名称」规则统一转为根目录下的绝对路径
 if grep -q '|name|' "$CONFIG" 2>/dev/null; then
     awk -F'|' '
-        $2=="name" && $3!="" { print $1 "|path|/storage/emulated/0/" $3; next }
+        $2=="name" && $3!="" { print $1 "|path|/sdcard/" $3; next }
         $2=="name" { next }
         { print }
     ' "$CONFIG" > "$CONFIG.tmp" 2>/dev/null && mv -f "$CONFIG.tmp" "$CONFIG"

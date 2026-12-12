@@ -387,13 +387,13 @@
       <h2>添加文件夹</h2>
     </div>
     <div class="add-row">
-      <input id="inputValue" type="text" placeholder="/storage/emulated/0/.xlDownload" autocomplete="off" spellcheck="false">
+      <input id="inputValue" type="text" placeholder="/sdcard/.xlDownload" autocomplete="off" spellcheck="false">
     </div>
     <div class="add-actions">
       <button class="btn small ghost" id="btnBrowse" type="button">浏览文件夹</button>
       <button class="btn small primary" id="btnAdd" type="button">添加</button>
     </div>
-    <p class="tip">仅按绝对路径精确匹配，删除的是该文件夹本身及其内容。默认打开 /storage/emulated/0/。</p>
+    <p class="tip">仅按绝对路径精确匹配，删除的是该文件夹本身及其内容。默认打开 /sdcard/。</p>
   </section>
 
   <section class="card" id="resultCard" hidden>
@@ -416,7 +416,7 @@
       <h3>选择文件夹</h3>
       <button class="x" id="btnCloseBrowser" type="button">×</button>
     </div>
-    <div class="crumbs" id="crumbs">/storage/emulated/0</div>
+    <div class="crumbs" id="crumbs">/sdcard</div>
     <div class="sheet-actions">
       <button class="btn small ghost" id="btnUp" type="button">上级目录</button>
       <button class="btn small primary" id="btnPickHere" type="button">选择此文件夹</button>
@@ -435,8 +435,8 @@
   var CONFIG_DIR = "/data/adb/fuck_annoying_documents";
   var MODDIR = "/data/adb/modules/fuck_xldownload";
   var CLEAN_SH = MODDIR + "/clean.sh";
-  var DEFAULT_PATH = "/storage/emulated/0/.xlDownload";
-  var START_DIR = "/storage/emulated/0";
+  var DEFAULT_PATH = "/sdcard/.xlDownload";
+  var START_DIR = "/sdcard";
 
   var PROTECTED = [
     "/", "/sdcard", "/storage", "/storage/emulated", "/storage/emulated/0",
@@ -520,7 +520,7 @@
       var value = line.slice(p2 + 1).trim();
       if (!value) continue;
       if (type === "name") {
-        value = "/storage/emulated/0/" + value.replace(/^\/+/, "");
+        value = "/sdcard/" + value.replace(/^\/+/, "");
       } else if (type !== "path") {
         continue;
       }

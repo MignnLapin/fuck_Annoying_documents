@@ -18,7 +18,7 @@ if [ -f "$CONFIG" ]; then
     SRC="$CONFIG"
 else
     SRC="$TMPDIR/fuckxl_default.$$"
-    printf '1|path|/storage/emulated/0/.xlDownload\n' > "$SRC"
+    printf '1|path|/sdcard/.xlDownload\n' > "$SRC"
 fi
 
 # 收集启用中的绝对路径规则
